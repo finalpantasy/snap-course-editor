@@ -1,0 +1,44 @@
+[package]
+name = "snap-course-editor"
+version = "0.1.0"
+edition = "2021"
+description = "Course editor for New Pokemon Snap: replace a course's ground with your own glTF/OBJ, draw camera rails, place Pokémon and build mod packs"
+license = "MIT"
+publish = false
+repository = "https://github.com/finalpantasy/snap-course-editor"
+
+[[bin]]
+name = "snap-course-editor"
+path = "src/main.rs"
+
+[dependencies]
+# UI and rendering (MIT OR Apache-2.0)
+eframe = { version = "0.37", default-features = false, features = ["wgpu", "default_fonts", "x11", "wayland"] }
+egui = "0.37"
+egui-wgpu = "0.37"
+# math, buffers, PNG output (MIT OR Apache-2.0 / Zlib)
+glam = "0.34.3"
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "0.4"
+png = "0.18"
+walkdir = "2"
+crc32fast = "1"
+# SSBH model/mesh/skeleton reader (MIT)
+ssbh_data = { git = "https://github.com/ultimate-research/ssbh_lib", rev = "142889a6b39d4cb707435bccb9501a9d640df26e" }
+# raw mesh buffers, for patching ground vertices in place (MIT; half: MIT OR Apache-2.0)
+ssbh_lib = { git = "https://github.com/ultimate-research/ssbh_lib", rev = "142889a6b39d4cb707435bccb9501a9d640df26e", default-features = false }
+half = "2.1.0"
+# scenery import: glTF 2.0 (MIT OR Apache-2.0; buffers are read by our code, no image decoding) and OBJ (MIT)
+gltf = { version = "1.4", default-features = false, features = ["utils", "names"] }
+tobj = { version = "4", default-features = false }
+# random course: reads the JSON of the separate snap-procgen tool (MIT OR Apache-2.0; already built for gltf)
+serde_json = "1"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 2
