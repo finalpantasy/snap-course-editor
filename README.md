@@ -18,6 +18,9 @@ own unpacked copy of the game.
 - **Place Pokémon.** Copy any species already in the course onto the ground. Scatter scenery with a brush.
 - **Terrain.** Raise, lower, smooth or flatten the ground, or paint its top texture layer. The ground collision and
   navmesh follow.
+- **Delete original scenery.** Mark a spot (the Delete original scenery panel, `--delete x,z[,radius]`, or a
+  `"delete"` list in a project file). At export, the course's own trees, rocks and props there are hidden with their
+  rock collision and baked shadows, and the navmesh under a removed rock is rebuilt so Pokémon can walk there.
 - **Draw a camera rail from scratch.** With the Draw rail tool, click the ground from start to end. The drawn line is
   smoothed, then spread over the leg's rail parts, so each event stays on the same share of the ride.
 - **Remake a course.** A project file names a course slot, a scene (one glTF with many nodes) and the game materials
