@@ -490,6 +490,11 @@ impl EditorApp {
                         self.geo_dirty = true;
                         self.ov_dirty = true;
                         self.status = format!("{}: drag it where you want it", self.status);
+                        if let Sel::Spawn(l, i) = ns {
+                            if self.loaded.as_ref().is_some_and(|c| c.levels[l].spawns[i].path.is_some()) {
+                                self.status = format!("{}. This Pokémon walks a route; copies of route walkers are not yet seen in game", self.status);
+                            }
+                        }
                     }
                     Err(e) => self.status = e,
                 }
@@ -736,14 +741,15 @@ impl EditorApp {
         }
     }
 
-    /// One source spawn per species that has its own spawn point (route-following ones cannot be copied yet).
+    /// One source spawn per species that has its own spawn point, no route, and shows from the ride start on every research
+    /// level (`Level::always_on`); copies of other spawns can wait on signals the ride never sets.
     fn species_sources(c: &LoadedCourse) -> std::collections::BTreeMap<String, Sel> {
         let mut seen = std::collections::BTreeMap::new();
         for (li, l) in c.levels.iter().enumerate() {
             for (si, sp) in l.spawns.iter().enumerate() {
                 // CH_000 and CH_001 entries are flowers, branches and other props
                 let pokemon = sp.label.starts_with("CH_") && !sp.label.starts_with("CH_000") && !sp.label.starts_with("CH_001");
-                if sp.alive && sp.alive_off.is_none() && !sp.pos_from_path && sp.pos_off.is_some() && sp.pos != [0.0; 3] && pokemon {
+                if sp.alive && sp.alive_off.is_none() && !sp.pos_from_path && sp.pos_off.is_some() && sp.pos != [0.0; 3] && pokemon && l.always_on(si) {
                     seen.entry(sp.label.clone()).or_insert(Sel::Spawn(li, si));
                 }
             }
